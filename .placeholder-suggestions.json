@@ -1,0 +1,22 @@
+{
+  "MitarbeiterDialog.tsx": {
+    "vorname": "z. B. Thomas",
+    "nachname": "z. B. Müller",
+    "email": "z. B. t.mueller@firma.de"
+  },
+  "LagerartikelDialog.tsx": {
+    "bezeichnung": "z. B. Akkuschrauber 18V",
+    "artikelnummer": "z. B. ART-2026-001",
+    "bestand": "z. B. 25",
+    "mindestbestand": "z. B. 5",
+    "lagerort": "z. B. Regal A3",
+    "beschreibung": "Details zum Artikel"
+  },
+  "EntnahmenDialog.tsx": {
+    "artikel": "Welcher Artikel?",
+    "mitarbeiter": "Wer entnimmt?",
+    "menge": "z. B. 5",
+    "zeitpunkt": "Wann wurde entnommen?",
+    "bemerkung": "Grund oder Hinweis zur Entnahme"
+  }
+}

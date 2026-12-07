@@ -1,0 +1,34 @@
+{
+  "pages": {
+    "en": {
+      "Alle Bestände sind ausreichend — noch keine Entnahme erfasst.": "All stock levels are sufficient — no withdrawal recorded yet.",
+      "Alle anzeigen": "Show all",
+      "Bestand": "Stock",
+      "Bestand anpassen": "Adjust stock",
+      "Bestand je Artikel": "Stock per item",
+      "Bestand je Kategorie": "Stock per category",
+      "Entnahme erfassen": "Record withdrawal",
+      "Entnahmen heute": "Withdrawals today",
+      "Ersten Artikel anlegen": "Create first item",
+      "Fachrichtung": "Specialty",
+      "Heute entnommen: {0} — alle Bestände im grünen Bereich.": "Withdrawn today: {0} — all stock levels are fine.",
+      "Kategorie": "Category",
+      "Letzte Entnahmen": "Recent withdrawals",
+      "Mitarbeiter je Fachrichtung": "Employees per specialty",
+      "Nachbestellen: {0}.": "Reorder: {0}.",
+      "Neuer Artikel": "New item",
+      "Noch keine Artikel angelegt.": "No items created yet.",
+      "Noch keine Artikel im Lager — lege Werkzeug, Ersatzteile und Material an.": "No items in the warehouse yet — add tools, spare parts, and materials.",
+      "Noch keine Entnahme erfasst — per QR-Code im Lager oder hier.": "No withdrawal recorded yet — via QR code in the warehouse or here.",
+      "Richte dein Lager ein — lege den ersten Artikel an.": "Set up your warehouse — create the first item.",
+      "Weniger anzeigen": "Show less",
+      "Zuletzt entnahm {0}: {1}. Alle Bestände sind ausreichend.": "Last withdrawn {0}: {1}. All stock levels are sufficient.",
+      "ist auf oder unter dem Mindestbestand ({0} von mind. {1}).": "is at or below the minimum stock ({0} of min. {1}).",
+      "kein Minimum": "no minimum",
+      "nachbestellen": "reorder",
+      "sind auf oder unter dem Mindestbestand.": "are at or below the minimum stock.",
+      "Über Mindestbestand": "Above minimum stock"
+    }
+  },
+  "v": 1
+}

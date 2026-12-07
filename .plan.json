@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Die Serviceabteilung verwaltet ihr Personal (Elektriker, Schlosser, Mechatroniker) und den Bestand an Werkzeug, Ersatzteilen und Material. Im Lager scannt man einen QR-Code und kommt auf ein öffentliches Formular ohne Anmeldung. Dort wählt man Artikel und Mitarbeiter, gibt die Menge ein und speichert, damit ist die Entnahme erfasst. Der Bestand sinkt automatisch, und die Übersicht zeigt Artikel unter dem Mindestbestand und die letzten Entnahmen.",
+    "outside_users": [
+      {
+        "who": "Mitarbeiter der Serviceabteilung im Lager",
+        "does": "scannen den QR-Code, wählen Artikel und sich selbst, geben die Menge ein und speichern die Entnahme"
+      }
+    ],
+    "roles": [
+      "Lagerverantwortlicher",
+      "Serviceabteilungsleitung"
+    ],
+    "main_tasks": [
+      "Entnahme im Lager per QR-Code erfassen",
+      "Bestand und Mindestbestand überwachen",
+      "Personal und Artikel pflegen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Lagerverantwortlicher",
+        "role": "datenverarbeitung",
+        "apps": [
+          "lagerartikel",
+          "entnahmen",
+          "mitarbeiter"
+        ]
+      },
+      {
+        "persona": "Serviceabteilungsleitung",
+        "role": "administrator",
+        "apps": [
+          "lagerartikel",
+          "entnahmen",
+          "mitarbeiter"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [],
+  "public_pages": [
+    {
+      "slug": "entnahme-erfassen",
+      "purpose": "Im Lager scannt man den QR-Code, wählt den Artikel und den eigenen Namen, gibt die entnommene Menge und optional eine Bemerkung ein und speichert. Die Seite zeigt die Artikel mit aktuellem Bestand und die aktiven Mitarbeiter zur Auswahl. Der Zeitpunkt wird vom System gesetzt, der Bestand von einem Werkzeug abgezogen.",
+      "designed": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "lagerartikel",
+          "columns": [
+            "bezeichnung",
+            "artikelnummer",
+            "kategorie",
+            "bestand",
+            "einheit",
+            "lagerort"
+          ],
+          "filter": null,
+          "max_records": null
+        },
+        {
+          "entity": "mitarbeiter",
+          "columns": [
+            "vorname",
+            "nachname",
+            "fachrichtung"
+          ],
+          "filter": {
+            "mode": "all",
+            "conditions": [
+              {
+                "field": "aktiv",
+                "op": "eq",
+                "value": "true"
+              }
+            ]
+          },
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "entnahmen",
+          "fields": {
+            "artikel": "picked",
+            "mitarbeiter": "picked",
+            "menge": "user",
+            "bemerkung": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": {
+        "entity": "entnahmen",
+        "fields": [
+          {
+            "key": "mitarbeiter",
+            "required": true,
+            "pick": {
+              "entity": "mitarbeiter",
+              "title": "nachname"
+            }
+          },
+          {
+            "key": "menge",
+            "required": true
+          },
+          {
+            "key": "bemerkung",
+            "required": false
+          }
+        ],
+        "linkRef": null,
+        "shownRef": "artikel",
+        "subject": {
+          "entity": "lagerartikel",
+          "parentRef": null,
+          "mode": "all",
+          "conditions": [],
+          "maxRecords": null,
+          "title": "bezeichnung",
+          "body": [
+            "artikelnummer",
+            "kategorie",
+            "bestand",
+            "einheit",
+            "lagerort"
+          ],
+          "scopedByDoor": false
+        },
+        "keyField": null,
+        "deviceFields": [],
+        "entries": null,
+        "reads": {
+          "mitarbeiter": [
+            "nachname"
+          ],
+          "lagerartikel": [
+            "bestand"
+          ]
+        },
+        "unheld": [],
+        "systemFields": [],
+        "multiRef": null,
+        "parent": null,
+        "children": null,
+        "previews": [],
+        "overview": null,
+        "choices": [
+          {
+            "id": "c-bestand-ausreichend",
+            "on": {
+              "part": "main",
+              "field": "artikel"
+            },
+            "source": {
+              "kind": "shown"
+            },
+            "taken": null,
+            "max": {
+              "each": null,
+              "stock": {
+                "field": "bestand",
+                "mode": "stock",
+                "quantity": "menge",
+                "waitlist": null
+              },
+              "perSend": null
+            }
+          }
+        ]
+      },
+      "brief": "# Public page `entnahme-erfassen`\nIm Lager scannt man den QR-Code, wählt den Artikel und den eigenen Namen, gibt die entnommene Menge und optional eine Bemerkung ein und speichert. Die Seite zeigt die Artikel mit aktuellem Bestand und die aktiven Mitarbeiter zur Auswahl. Der Zeitpunkt wird vom System gesetzt, der Bestand von einem Werkzeug abgezogen.\n\n## Your hook — import it, never rebuild what it owns\n`import { useEntnahmeErfassenPage } from '@/lib/journey/pages/EntnahmeErfassen';` — loading through the page's door, the forms, the choices, the links between the records of one send, the key and the device code, computed values, the draft, the send and the sent state are GENERATED from this plan. Write ONLY the surface from the blocks (`PublicShell`, one card or `IntentWizardShell` + `WizardStep` + `StepNav`, `Bound`, `ChoiceGroup`, `ChoiceChecks`, `ListEntries`, `SummaryStep`, `SuccessStep`) and the words. Write NO surface fragment: the declaration comes from the plan.\n- `const page = useEntnahmeErfassenPage({ check });` — `page.state`: loading · unavailable · missing-link · open · sent\n- `entnahmen` — `page.forms.entnahmen`: `<Bound form={…} name=\"…\" />` for `menge`, `bemerkung`\n  - `artikel`: a choice of `lagerartikel` — `<ChoiceGroup {...page.pick('entnahmen', 'artikel')!} />`\n  - `mitarbeiter`: a choice of `mitarbeiter` — `<ChoiceGroup {...page.pick('entnahmen', 'mitarbeiter')!} />`\n- shows `lagerartikel` (`page.lists.lagerartikel.records`, columns `bezeichnung`, `artikelnummer`, `kategorie`, `bestand`, `einheit`, `lagerort`) — read values with `fieldText(r, key)` from '@/lib/journey'\n- shows `mitarbeiter` (`page.lists.mitarbeiter.records`, columns `vorname`, `nachname`, `fachrichtung`) — read values with `fieldText(r, key)` from '@/lib/journey'\n- send: `await page.send()` (false = a field is missing, its error stands at the field); after it `page.state === 'sent'`, `page.sent.sent` holds the answers as sent, `page.another()` starts again\n- THE PAGE'S OWN CHECKS — pass `check` (fresh reads before every send; return the sentence that refuses, or null): stock_sufficient `c-bestand-ausreichend` „Der Bestand reicht für diese Menge nicht aus.“\n- Never call useStepForm, useJourneySubmit, useLiveList, useRecordSearch, createPublicPort, usePublicPage, never import '@/lib/publicClient', never fetch — check-public refuses them next to the hook.\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "entnahme-zeitpunkt-setzen",
+      "purpose": "Schreibt beim Anlegen einer Entnahme den Zeitpunkt der Entnahme aus der Serverzeit, weil die öffentliche Seite kein Datum senden darf."
+    },
+    {
+      "id": "bestand-abziehen",
+      "purpose": "Zieht beim Anlegen einer Entnahme die entnommene Menge vom aktuellen Bestand des Artikels ab. Bestand darf nicht unter null fallen."
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Personal verwalten",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Werkzeug-, Ersatzteil- und Materialbestand einsehen",
+      "feature": "list_page"
+    },
+    {
+      "wish": "Zugriff nach Rolle",
+      "feature": "user_roles"
+    }
+  ],
+  "ownership": {
+    "entnahmen": {
+      "zeitpunkt": "tool:entnahme-zeitpunkt-setzen"
+    },
+    "lagerartikel": {
+      "bestand": "tool:bestand-abziehen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Artikel unter Mindestbestand",
+      "Letzte Entnahmen",
+      "Bestand je Kategorie"
+    ],
+    "hints": [
+      "Artikel mit Bestand kleiner oder gleich Mindestbestand hervorheben",
+      "Letzte Entnahmen mit Artikel, Mitarbeiter und Menge zeigen",
+      "Mitarbeiter je Fachrichtung zählen"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}
